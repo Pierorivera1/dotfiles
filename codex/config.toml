@@ -5,6 +5,7 @@ model_reasoning_effort = "high"
 [features]
 hooks = true
 js_repl = false
+enable_mcp_apps = true
 
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "thread-name", "context-remaining", "five-hour-limit", "weekly-limit"]
@@ -12,7 +13,7 @@ theme = "dracula"
 
 [desktop]
 conversationDetailMode = "STEPS_COMMANDS"
-sansFontSize = 14
-codeFontSize = 13
-ambient-suggestions-enabled = true
-followUpQueueMode = "queue"
+followUpQueueMode = "steer"
+notifications-turn-mode = "always"
+notifications-questions-enabled = true
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "persistent", "max"]
