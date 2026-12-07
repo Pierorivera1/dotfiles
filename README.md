@@ -59,28 +59,14 @@ repository.
 
 ## Hyprland
 
-The `hypr/` directory contains the active Omarchy 4.5 configuration, including
-personal shortcuts, global workspace behavior, appearance, and lock and idle
-settings. Super+S toggles the scratchpad. Its background dimming follows the
-Omarchy default.
+`hypr/personal.lua` holds only the shortcuts and settings I changed from the
+Omarchy 4.6 defaults; everything else stays on Omarchy's defaults so updates
+keep working. Monitor and workspace settings stay local to each machine.
 
-These files are a snapshot. Pulling the repository does not change the active
-Hyprland config. To apply the settings on another Omarchy machine, run:
-
-```bash
-bash ~/dotfiles/hypr/install.sh
-hyprctl reload
-hyprctl configerrors
-```
-
-The installer backs up existing files before replacing them. It always keeps the
-machine's own `monitors.lua`, and stops if that file is missing. The tracked
-`monitors.lua` records this desktop's configuration for reference. Other settings,
-including keyboard input and idle behavior, are copied from this desktop, so
-review them before installing. Run the installer again after pulling changes;
-the files are copied, not linked. The global workspace override depends on
-Omarchy internals and may need adjustment after updates. The optional custom
-workspace bar plugin is not included.
+To set up a machine, ask an agent to follow [`SETUP.md`](SETUP.md). It checks
+what is already installed (including the
+[pomodoro plugin](https://github.com/Pierorivera1/pomodoro-omarchy)) and adds
+only what is missing.
 
 ## References
 

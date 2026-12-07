@@ -1,14 +1,7 @@
 # Repository instructions
 
-- Keep Hyprland monitor settings local to each machine. The tracked
-  `hypr/monitors.lua` documents the desktop and is not a shared configuration.
-- Pulling this repository does not apply Hyprland settings. When asked to apply
-  them, use `hypr/install.sh`; it preserves the target machine's `monitors.lua`
-  and backs up files it replaces. Review the other settings for the target
-  machine before running it.
-- Do not copy, link, or overwrite the active `monitors.lua` with the tracked
-  version unless the user explicitly requests a monitor configuration change.
-  If the target has no `monitors.lua`, leave monitor setup to the user or follow
-  their explicit instructions.
-- After applying Hyprland Lua changes, run `hyprctl reload` and
-  `hyprctl configerrors` in the target machine's Hyprland session.
+- To set up or check a machine, follow `SETUP.md` step by step.
+- Never copy monitor or workspace settings between machines.
+- `hypr/personal.lua` contains only changes from Omarchy defaults. Keep it that
+  way: do not add copies of Omarchy's default config files.
+- After Hyprland changes, run `hyprctl reload` and `hyprctl configerrors`.
