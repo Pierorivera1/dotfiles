@@ -1,7 +1,7 @@
 # Repository instructions
 
-- To set up or check a machine, follow `SETUP.md` step by step.
-- Never copy monitor or workspace settings between machines.
-- `hypr/personal.lua` contains only changes from Omarchy defaults. Keep it that
-  way: do not add copies of Omarchy's default config files.
-- After Hyprland changes, run `hyprctl reload` and `hyprctl configerrors`.
+- This repository holds only agent configuration: personal skills, global
+  agent instructions (`agents/AGENTS.md`), and Claude Code and Codex settings.
+  Do not add Hyprland, Omarchy or other desktop configuration.
+- To set up or check a machine, run `bash install.sh`. It is safe to rerun.
+- The repository is public. Never commit credentials, tokens or private data.

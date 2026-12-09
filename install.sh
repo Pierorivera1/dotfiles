@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Link personal skills and Claude Code settings from this repository, and seed
-# the Codex config on machines that do not have one yet. Safe to rerun.
+# Link personal skills, global agent instructions and Claude Code settings from
+# this repository, and seed the Codex config on machines that do not have one
+# yet. Safe to rerun.
 set -euo pipefail
 
 REPO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -71,6 +72,12 @@ for source in "$REPO"/skills/*; do
     link "$source" "$CLAUDE_DIR/skills/$name"
 done
 
+# --- Global agent instructions, one file for every agent. ~/.agents/AGENTS.md
+# first, so an existing CLAUDE.md link to it counts as already linked.
+link "$REPO/agents/AGENTS.md" "$HOME/.agents/AGENTS.md"
+link "$REPO/agents/AGENTS.md" "$CLAUDE_DIR/CLAUDE.md"
+link "$REPO/agents/AGENTS.md" "$CODEX_DIR/AGENTS.md"
+
 # --- Claude Code settings, key bindings and status line.
 for file in settings.json keybindings.json statusline.sh; do
     link "$REPO/claude/$file" "$CLAUDE_DIR/$file"
@@ -79,9 +86,6 @@ done
 # --- Codex: copy the config only when none exists, since Codex writes
 # machine-specific entries (project trust, plugins, MCP servers) into it.
 mkdir -p -- "$CODEX_DIR"
-if [[ -f "$REPO/codex/AGENTS.md" ]]; then
-    link "$REPO/codex/AGENTS.md" "$CODEX_DIR/AGENTS.md"
-fi
 if [[ ! -e "$CODEX_DIR/config.toml" ]]; then
     cp -- "$REPO/codex/config.toml" "$CODEX_DIR/config.toml"
     printf 'Created: %s\n' "$CODEX_DIR/config.toml"

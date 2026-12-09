@@ -9,6 +9,5 @@ __pycache__/
 .env.*
 auth.json
 credentials.json
-codex/AGENTS.md
 *.sqlite*
 *.log

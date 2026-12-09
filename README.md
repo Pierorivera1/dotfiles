@@ -1,6 +1,7 @@
 # Personal dotfiles
 
-My agent skills, Claude Code and Codex settings, and Hyprland configuration.
+My agent skills, global agent instructions, and Claude Code and Codex settings.
+Desktop and Omarchy configuration is not kept here.
 
 ## Install
 
@@ -15,6 +16,8 @@ The installer is safe to rerun after every pull. It:
 - links each personal skill in `skills/` into `~/.agents/skills/` (Codex) and
   `~/.claude/skills/` (Claude Code), and removes links to skills that were
   deleted from the repository;
+- links `agents/AGENTS.md` to `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md` and
+  `~/.codex/AGENTS.md`;
 - links `claude/settings.json`, `claude/keybindings.json` and
   `claude/statusline.sh` into `~/.claude/`. An existing file with different
   content is first renamed to `<name>.bak-<timestamp>`;
@@ -23,6 +26,13 @@ The installer is safe to rerun after every pull. It:
 
 It uses `CLAUDE_CONFIG_DIR` and `CODEX_HOME` when they are set. Restart Claude
 Code and Codex afterwards.
+
+## Global instructions
+
+`agents/AGENTS.md` holds the instructions every agent reads in every project.
+Claude Code reads it as `~/.claude/CLAUDE.md` and Codex as `~/.codex/AGENTS.md`.
+All three paths link to this one file, so edit it in either place and commit.
+This repository is public, so keep anything private out of it.
 
 ## Skills
 
@@ -52,21 +62,8 @@ status line, theme and desktop settings. Codex writes machine-specific entries
 to its active config (model, project trust, plugins, MCP servers), so the file
 is copied once, not linked. To share a later change, edit it in both places.
 
-Global instructions in `~/.codex/AGENTS.md` remain local. A local
-`codex/AGENTS.md` is ignored by Git; if present, the installer links it.
 Credentials, sessions, caches and herdr's `hooks.json` stay outside this
 repository.
-
-## Hyprland
-
-`hypr/personal.lua` holds only the shortcuts and settings I changed from the
-Omarchy 4.6 defaults; everything else stays on Omarchy's defaults so updates
-keep working. Monitor and workspace settings stay local to each machine.
-
-To set up a machine, ask an agent to follow [`SETUP.md`](SETUP.md). It checks
-what is already installed (including the
-[pomodoro plugin](https://github.com/Pierorivera1/pomodoro-omarchy)) and adds
-only what is missing.
 
 ## References
 
