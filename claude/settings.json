@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false,
   "model": "opus",
   "hooks": {
     "SessionStart": [
@@ -19,7 +24,9 @@
     "command": "bash ~/.claude/statusline.sh",
     "padding": 0
   },
-  "enabledPlugins": {},
+  "enabledPlugins": {
+    "productivity@synced": false
+  },
   "extraKnownMarketplaces": {},
   "effortLevel": "medium",
   "modelSettings": {
